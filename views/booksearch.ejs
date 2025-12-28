@@ -1,0 +1,47 @@
+<%- include('partials/header.ejs'); -%>
+    <%- include('partials/title.ejs'); %>
+        <div class="container">
+            <% if (books && books.length) {%>
+                <div class="mt-2 d-flex flex-column book-box justify-content-center">
+                    <% books.forEach(book=>{%>
+                        <div class="p-2 book-background mt-2" onclick="redirectToBook(<%= book.id %>)">
+                            <div class="summary mb-1">
+                                <span>
+                                    <h2>
+                                        <%= book.title %>
+                                    </h2>
+                                    <p>
+                                        <%= book.description %>
+                                    </p>
+                                </span>
+                                <div class="book-image-wrapper">
+                                    <img src="<%= book.coverUrl %>">
+                                </div>
+                            </div>
+                            <div class="book-actions">
+                                <button class="icon-btn add-book-btn" data-title="<%- book.title %>"
+                                    data-isbn="<%- book.isbn %>" data-description="<%- book.description %>"
+                                    data-cover="<%- book.coverUrl %>">
+                                    ➕
+                                </button>
+                            </div>
+                            <%});%>
+
+                        </div>
+                        <%}else{%>
+                            <h1>Not found</h1>
+                            <%}%>
+
+                </div>
+
+                <%- include('partials/footer.ejs'); -%>
+                    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 2000;">
+                        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" id="notification">
+                            <div class="toast-header">
+                                <strong class="me-auto" id="toast-title"></strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="toast"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="toast-body" id="toast-body"></div>
+                        </div>
+                    </div>

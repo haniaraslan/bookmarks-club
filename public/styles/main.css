@@ -1,0 +1,300 @@
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #e7dfd8;
+  padding-bottom: 80px; /* space for fixed footer */
+}
+
+.ticker-footer {
+  width: 100%;
+  overflow: hidden;
+  background-color: #87542a;
+  color: white;
+  padding: 12px 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+.ticker {
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 2rem;
+  animation: scroll 15s linear infinite;
+}
+
+.ticker-track span {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ---------- LINKS ---------- */
+.underline-link {
+  position: relative;
+  color: #000;
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+.underline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #000;
+  transition: width 0.3s ease;
+}
+
+.underline-link:hover::after {
+  width: 100%;
+}
+
+/* ---------- SEARCH INPUT ---------- */
+.search-item {
+  position: relative;
+  margin-right: 1rem;
+}
+
+.underline-input {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  box-shadow: none;
+}
+
+/* remove bootstrap focus styles */
+.underline-input:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* animated underline */
+.search-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background-color: #000;
+  animation: underlinePulse 1.8s ease-in-out infinite;
+}
+
+/* optional: animate only on focus */
+.search-item:has(input:focus)::after {
+  animation: underlineGrow 0.3s ease forwards;
+}
+
+.bookmark-wrapper {
+  display: inline-block;
+  position: relative;
+  margin-top: 0;
+  margin-bottom: 3rem;
+}
+
+.bookmarks-title {
+  font-size: 4.5rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  position: relative;
+  z-index: 2;
+}
+
+/* CLUB badge */
+.club-badge {
+  top: 60%;
+  left: 85%;
+  transform: rotate(-18deg);
+  background-color: #b30000;
+  color: #fff;
+  padding: 6px 18px;
+  border-radius: 999px; /* pill shape */
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  z-index: 1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.summary {
+  display: flex;
+  align-items: flex-start; /* vertically align text + image */
+  justify-content: space-between;
+  gap: 3rem; /* space between them */
+  width: 100%;
+}
+
+.summary p {
+  width: 40%; /* optional: control text width */
+  font-size: 1.3rem;
+  margin-left: 2rem;
+}
+
+.summary span {
+  width: 50%;
+  max-width: 50%;
+  font-size: 1.3rem;
+  margin-left: 2rem;
+  box-sizing: border-box;
+}
+
+.summary span p {
+  width: 100%;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.image-wrapper img {
+  width: 600px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 5px;
+  margin: 1rem 2rem;
+}
+
+.book-image-wrapper {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+.book-image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.intro {
+  margin-top: 2rem;
+  padding-top: 0;
+  /* padding-bottom: 2rem; */
+  border-style: solid;
+  border-width: 2px;
+  border-color: #1a1a1a;
+}
+
+.book-background {
+  background-color: #d6c7b9;
+  padding: 2rem;
+}
+
+.book-card {
+  display: flex;
+  gap: 3rem;
+  align-items: stretch;
+}
+
+.book-content {
+  position: relative;
+  flex: 1;
+}
+
+.book-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.book-title {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.book-description {
+  max-width: 90%;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+.note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  background-color: #b18f6e73;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.book-note {
+  max-width: 80%;
+  font-size: 1rem;
+  line-height: 1.7;
+  padding: 1rem 1.5rem;
+  flex: 1;
+}
+
+.note-actions {
+  display: inline-flex;
+  gap: 14px;
+}
+
+.book-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: flex-end;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 6px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+/* animations */
+@keyframes underlinePulse {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes underlineGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

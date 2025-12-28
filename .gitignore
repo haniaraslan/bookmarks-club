@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Ignore package lock file
+package-lock.json
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/

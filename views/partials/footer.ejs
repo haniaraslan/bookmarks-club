@@ -1,0 +1,198 @@
+</main>
+
+<footer class="ticker-footer">
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+            <span>the coolest club in town 🕮</span>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+
+<script>
+    function editNote(noteId) {
+        const noteElement = document.getElementById(`note-${noteId}`);
+
+        const originalText = noteElement.textContent;
+
+        // Replace <p> with <input>
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = originalText.trim();
+        input.className = 'form-control';
+        input.id = `input-${noteId}`;
+
+        // Replace the note element
+        noteElement.replaceWith(input);
+
+        // Replace edit button with save button
+        const actions = input.parentElement.querySelector('.note-actions');
+        actions.innerHTML = `
+      <button class="icon-btn" onclick="saveNote(${noteId})">💾</button>
+      <button class="icon-btn" onclick="deleteBook(${noteId})">🗑️</button>
+    `;
+    }
+
+    async function addNote() {
+        const container = document.getElementById('add-note-container');
+
+        // Check if input already exists
+        if (document.getElementById('new-note-input')) return;
+
+        // Replace <p> with <input>
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Enter your note...';
+        input.className = 'form-control mt-2';
+        input.id = 'new-note-input';
+
+        const saveBtn = document.createElement('button');
+        saveBtn.textContent = 'Save';
+        saveBtn.className = 'btn btn-primary mt-2';
+        saveBtn.onclick = async () => {
+            const noteText = input.value.trim();
+            if (noteText) {
+                // You can send this to the server here
+
+                // send to server
+                const response = await fetch(`/notes/new`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: noteText })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    input.remove();
+                    saveBtn.remove();
+                    window.location.href = `/book/${data.bookId}`;
+                }
+            }
+        };
+
+        container.appendChild(input);
+        container.appendChild(saveBtn);
+    }
+
+    async function saveNote(noteId) {
+        const input = document.getElementById(`input-${noteId}`);
+        const newText = input.value;
+
+        // send to server
+        await fetch(`/notes/${noteId}/edit`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: newText })
+        });
+
+        // update DOM
+        const actions = input.parentElement.querySelector('.note-actions');
+        actions.innerHTML = `
+      <button class="icon-btn" onclick="editNote(${noteId})">✏️</button>
+      <button class="icon-btn" onclick="deleteBook(${noteId})">🗑️</button>`
+
+        const p = document.createElement('p');
+        p.className = 'book-note mb-0';
+        p.id = `note-${noteId}`;
+        p.textContent = newText;
+        input.replaceWith(p);
+
+    }
+
+    async function deleteNote(noteId) {
+        const response = await fetch(`/notes/${noteId}`, {
+            method: 'DELETE',
+        });
+        const data = await response.json();
+        if (data.success) {
+            window.location.href = `/book/${data.bookId}`;
+        }
+
+    }
+
+    async function deleteBook(bookId) {
+        const response = await fetch(`/book/${bookId}`, {
+            method: 'DELETE',
+        });
+        const data = await response.json();
+        if (data.success) {
+            window.location.href = `/books`;
+        }
+
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".add-book-btn").forEach(btn => {
+            btn.addEventListener("click", async (e) => {
+                e.stopPropagation();
+
+                const { title, isbn, description, cover } = btn.dataset;
+                await addBook(title, isbn, description, cover);
+            });
+        });
+
+        document.querySelectorAll(".selected-book").forEach(card => {
+            card.addEventListener("click", () => {
+                const id = card.dataset.id;
+                window.location.href = `/book/${id} `;
+            });
+        });
+
+    });
+
+    async function addBook(title, isbn, description, cover_url) {
+        console.log("wasal")
+        const response = await fetch(`/book/add`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                title: title,
+                isbn: isbn,
+                description: description,
+                cover_url: cover_url
+            })
+        });
+        const data = await response.json();
+
+        const toastEl = document.getElementById('notification');
+        const toastBody = document.getElementById('toast-body');
+        const toastTitle = document.getElementById('toast-title');
+
+        // Bootstrap toast instance
+        const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+
+        if (data.exists) {
+            toastTitle.textContent = "Duplicate Book";
+            toastBody.textContent = "This book already exists!";
+            toastEl.classList.remove("text-bg-success");
+            toastEl.classList.add("text-bg-warning");
+
+            toast.show();
+            return;
+        }
+
+        if (data.success) {
+            toastTitle.textContent = "Success";
+            toastBody.textContent = "Book added successfully!";
+            toastEl.classList.remove("text-bg-warning");
+            toastEl.classList.add("text-bg-success");
+
+            toast.show();
+        }
+    }
+</script>
+
+</body>
+
+</html>

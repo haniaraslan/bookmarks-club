@@ -1,0 +1,37 @@
+<%- include('partials/header.ejs'); -%>
+
+    <%- include('partials/title.ejs'); %>
+        <div class="mt-2 d-flex flex-column book-box justify-content-center">
+            <div class="book-background mt-3">
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="<%= book.coverUrl %>" alt="<%= book.title %>">
+                    </div>
+                    <div class="book-content">
+
+                        <h2 class="book-title">
+                            <%= book.title %>
+                        </h2>
+
+                        <% book.notes.forEach(note=> { %>
+                            <div class="book-note-all note-row d-flex align-items-center justify-content-between">
+                                <p class="book-note mb-0" id="note-<%= note.id %>">
+                                    <%= note.note %>
+                                </p>
+                                <div class="note-actions">
+                                    <button class="icon-btn" onclick="editNote(<%= note.id %>)">✏️</button>
+                                    <button class="icon-btn" onclick="deleteNote(<%= note.id %>)">🗑️</button>
+                                </div>
+                            </div>
+
+                            <%});%>
+
+                    </div>
+                </div>
+                <div class="book-actions mt-3 align-self-end" id="add-note-container">
+                    <button class="icon-btn" onclick="addNote()">➕</button>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs'); -%>
